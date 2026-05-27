@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dynaprune"
+version = "0.1.0"
+description = "Data pruning via training dynamics: noise-detector on spectral trajectory features"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Stanislav Stafievskiy" }
+]
+keywords = [
+    "data-pruning",
+    "coreset-selection",
+    "training-dynamics",
+    "noisy-labels",
+    "machine-learning",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "torch>=2.0",
+    "torchvision>=0.15",
+    "transformers>=4.30",
+    "datasets>=2.14",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "pyyaml>=6.0",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.1",
+    "mypy>=1.5",
+]
+extra = [
+    "xgboost>=2.0",                 # для ablation_classifier
+    "sentence-transformers>=2.2",   # для ablation_similarity (sbert)
+    "tslearn>=0.6",                 # для ablation_clustering (k-shape, dtw)
+    "hdbscan>=0.8",                 # для ablation_clustering (hdbscan)
+]
+
+[project.urls]
+Repository = "https://github.com/stasstaf/dynaprune"
+Issues = "https://github.com/stasstaf/dynaprune/issues"
+
+[project.scripts]
+dynaprune = "dynaprune.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"

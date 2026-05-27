@@ -1,0 +1,37 @@
+# Main configuration: full benchmark used in the thesis.
+# Expected runtime: 6-12 hours on a single consumer GPU depending on size caps.
+run_name: main
+
+nlp_datasets:
+  - banking77
+  - ag_news
+  - cola
+  - rotten_tomatoes
+  - 20_newsgroups
+cv_datasets:
+  - fashion_mnist
+  - cifar10
+
+pruning_rates: [0.5, 0.7, 0.9]
+seeds: [1, 2, 3]
+
+t_trajectory_nlp: 8
+t_final_nlp: 4
+t_trajectory_cv: 6
+t_final_cv: 3
+
+noise_rate_for_detector: 0.05
+k_fft: 6
+
+cv_max_train_defaults:
+  fashion_mnist: 30000
+  cifar10: 25000
+
+nlp_max_train_defaults:
+  imdb: 20000
+  ag_news: 30000
+  yelp_polarity: 20000
+
+run_cifar10n_validation: true
+cifar10n_label_keys: [aggre_label, random_label1, worse_label]
+run_ablations: true

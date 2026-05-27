@@ -1,0 +1,23 @@
+# Smoke-test config: minimal grid to validate the pipeline end-to-end.
+# Expected runtime: ~10-30 minutes on a single consumer GPU.
+run_name: smoke
+smoke_test: true
+
+nlp_datasets:
+  - banking77
+cv_datasets:
+  - fashion_mnist
+
+pruning_rates: [0.5]
+seeds: [1]
+
+t_trajectory_nlp: 4
+t_final_nlp: 2
+t_trajectory_cv: 4
+t_final_cv: 2
+
+noise_rate_for_detector: 0.05
+
+# Skip ablations in smoke mode.
+run_ablations: false
+run_cifar10n_validation: false
